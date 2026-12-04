@@ -1,0 +1,23 @@
+# build
+/bin/
+/dist/
+/result*
+/target/
+
+# go
+*.test
+*.out
+coverage.*
+/go.work
+/go.work.sum
+
+# local
+/.direnv/
+/.devenv/
+/.cache/
+/tmp/
+devenv.local.nix
+
+# editor and os
+.DS_Store
+*.sw[op]

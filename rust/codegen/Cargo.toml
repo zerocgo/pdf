@@ -1,0 +1,13 @@
+[package]
+name = "codegen"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+scarf = { workspace = true, default-features = false, features = ["codegen"] }
+
+[lints]
+workspace = true

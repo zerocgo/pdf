@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version tag (e.g. v0.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.goos }}/${{ matrix.goarch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            goos: linux
+            goarch: amd64
+            file: libzerocgo_pdf.so
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            goos: linux
+            goarch: arm64
+            file: libzerocgo_pdf.so
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            goos: darwin
+            goarch: amd64
+            file: libzerocgo_pdf.dylib
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            goos: darwin
+            goarch: arm64
+            file: libzerocgo_pdf.dylib
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            goos: windows
+            goarch: amd64
+            file: zerocgo_pdf.dll
+          - os: windows-latest
+            target: aarch64-pc-windows-msvc
+            goos: windows
+            goarch: arm64
+            file: zerocgo_pdf.dll
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: so1ve/workflows/setup-rust@v2
+        with:
+          toolchain: nightly
+          targets: ${{ matrix.target }}
+
+      - name: Install rust-src for size-optimized std
+        run: rustup component add rust-src
+
+      - name: Build cdylib
+        run: cargo build --release -Z build-std=std,panic_unwind -Z build-std-features=optimize_for_size --target ${{ matrix.target }} -p zerocgo-pdf
+
+      - name: Stage compressed library
+        shell: bash
+        run: |
+          mkdir -p "libs/${{ matrix.goos }}_${{ matrix.goarch }}"
+          gzip -9 -c "target/${{ matrix.target }}/release/${{ matrix.file }}" > "libs/${{ matrix.goos }}_${{ matrix.goarch }}/${{ matrix.file }}.gz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lib-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: libs/
+
+  release:
+    name: Publish Go Embedded Tag
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: so1ve/workflows/setup-rust@v2
+        with:
+          toolchain: nightly
+
+      - uses: so1ve/workflows/setup-go@v2
+        with:
+          checkout: "false"
+          cache: false
+          go-version-file: go.mod
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: libs
+          merge-multiple: true
+
+      - name: Generate embed files and verify all 6 Go targets
+        run: |
+          cargo run --release -p codegen -- --embed-dir libs --embed-gzip
+          for spec in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
+            CGO_ENABLED=0 GOOS="${spec%/*}" GOARCH="${spec#*/}" go build ./...
+            CGO_ENABLED=0 GOOS="${spec%/*}" GOARCH="${spec#*/}" go build -tags scarf_noembed ./...
+          done
+
+      - name: Tag detached release commit and create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --detach
+          git add -f libs pdf_embed_*.go pdf_gen.go pdf_abi_test.go
+          git commit -m "release: ${TAG}"
+          git tag -f "${TAG}"
+          git push origin "refs/tags/${TAG}"
+          gh release create "${TAG}" --title "${TAG}" --generate-notes
+          curl -fsSL "https://proxy.golang.org/github.com/zerocgo/pdf/@v/${TAG}.info" >/dev/null || true
