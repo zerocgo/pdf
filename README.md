@@ -48,7 +48,7 @@ for page := uint(0); page < doc.PageCount(); page++ {
 #### Additional APIs
 
 - **Password-protected documents**: `pdf.DocumentOpenWithPassword(pdfBytes, password)` and `pdf.DocumentOpenReaderWithPassword(r, password)`.
-- **Zero-copy & direct rendering**: `doc.RenderPageRgba(page, opts)` returns a `*runtime.OwnedBytes` view backed by Rust memory, `doc.RenderPageRgbaInto(page, opts, dst)` rasterizes directly into a caller-allocated slice, and `doc.RenderPagePng(page, opts)` encodes directly to PNG.
+- **Zero-copy & direct rendering**: `doc.RenderPageRgba(page, opts)` returns a `*scarf.OwnedBytes` view backed by Rust memory, `doc.RenderPageRgbaInto(page, opts, dst)` rasterizes directly into a caller-allocated slice, and `doc.RenderPagePng(page, opts)` encodes directly to PNG.
 - **Non-blocking cancellable rendering**: `doc.RenderPageRgbaAsync(ctx, page, opts)` and `doc.RenderPagePngAsync(ctx, page, opts)` offload rasterization to a worker thread and honor `context.Context` cancellation/deadlines.
 
 ### License

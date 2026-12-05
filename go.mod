@@ -2,7 +2,7 @@ module github.com/zerocgo/pdf
 
 go 1.27.3
 
-require github.com/ekesti/scarf v0.1.1-0.20261204230827-2dcade657143
+require github.com/ekesti/scarf v0.1.1-0.20261205063035-f65b122728a9
 
 require (
 	github.com/ebitengine/purego v0.11.1 // indirect

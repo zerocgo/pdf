@@ -562,7 +562,7 @@ checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 [[package]]
 name = "scarf"
 version = "0.1.0"
-source = "git+https://github.com/ekesti/scarf?rev=2dcade6#2dcade6571439e415bb1ee6e5c79e32f6f4146fd"
+source = "git+https://github.com/ekesti/scarf?rev=f65b122#f65b122728a96cf65f48ba39e20d9b439490d8e6"
 dependencies = [
  "flate2",
  "scarf-macros",
@@ -572,7 +572,7 @@ dependencies = [
 [[package]]
 name = "scarf-macros"
 version = "0.1.0"
-source = "git+https://github.com/ekesti/scarf?rev=2dcade6#2dcade6571439e415bb1ee6e5c79e32f6f4146fd"
+source = "git+https://github.com/ekesti/scarf?rev=f65b122#f65b122728a96cf65f48ba39e20d9b439490d8e6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -583,7 +583,7 @@ dependencies = [
 [[package]]
 name = "scarf-schema"
 version = "0.1.0"
-source = "git+https://github.com/ekesti/scarf?rev=2dcade6#2dcade6571439e415bb1ee6e5c79e32f6f4146fd"
+source = "git+https://github.com/ekesti/scarf?rev=f65b122#f65b122728a96cf65f48ba39e20d9b439490d8e6"
 dependencies = [
  "proc-macro2",
  "syn 2.0.119",

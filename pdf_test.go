@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	scarf "github.com/ekesti/scarf/runtime"
+	"github.com/ekesti/scarf"
 )
 
 func assembleTestPDF(objects []string, infoRef int) []byte {
