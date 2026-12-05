@@ -51,6 +51,17 @@ for page := uint(0); page < doc.PageCount(); page++ {
 - **Zero-copy & direct rendering**: `doc.RenderPageRgba(page, opts)` returns a `*scarf.OwnedBytes` view backed by Rust memory, `doc.RenderPageRgbaInto(page, opts, dst)` rasterizes directly into a caller-allocated slice, and `doc.RenderPagePng(page, opts)` encodes directly to PNG.
 - **Non-blocking cancellable rendering**: `doc.RenderPageRgbaAsync(ctx, page, opts)` and `doc.RenderPagePngAsync(ctx, page, opts)` offload rasterization to a worker thread and honor `context.Context` cancellation/deadlines.
 
+#### Benchmarks
+
+Measured on Linux `amd64` (Ryzen 7 PRO 8840HS, Go 1.27.3 `CGO_ENABLED=0`, release `cdylib` with `lto = "fat"`, reproducible via `just bench`):
+
+| Workload | Time/op | Go Heap Allocs |
+| --- | ---: | ---: |
+| `DocumentOpen` + `PageCount` | `2.59 µs` | `88 B` (`5 allocs`) |
+| `RenderPageRgbaInto` 256x256 (1x scale) | `195 µs` | `0 B` (`0 allocs`) |
+| `RenderPageRgbaInto` 512x512 (2x scale) | `319 µs` | `0 B` (`0 allocs`) |
+| `ExtractPageText` | `42.5 µs` | `64 B` (`1 alloc`) |
+
 ### License
 
 [MIT](LICENSE). Made by [Ray](https://github.com/so1ve) & [Ekesti Labs](https://github.com/ekesti) with ♥️
