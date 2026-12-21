@@ -1,4 +1,4 @@
-### pdf
+## pdf
 
 [![CI](https://github.com/zerocgo/pdf/actions/workflows/ci.yml/badge.svg)](https://github.com/zerocgo/pdf/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/zerocgo/pdf.svg)](https://pkg.go.dev/github.com/zerocgo/pdf)
@@ -7,7 +7,7 @@ Zero-`cgo` Go bindings for [`hayro`](https://github.com/LaurenzV/hayro) powered 
 
 Inspects PDF metadata, page dimensions, page rotations, extracts page text, and rasterizes pages synchronously or asynchronously (`context.Context`) to premultiplied RGBA8 buffers, `*image.RGBA`, or PNG with `CGO_ENABLED=0` across 64-bit `linux`, `darwin`, and `windows` (`amd64` and `arm64`).
 
-#### Usage
+### Usage
 
 ```sh
 go get github.com/zerocgo/pdf
@@ -45,13 +45,13 @@ for page := uint(0); page < doc.PageCount(); page++ {
 }
 ```
 
-#### Additional APIs
+### Additional APIs
 
 - **Password-protected documents**: `pdf.DocumentOpenWithPassword(pdfBytes, password)` and `pdf.DocumentOpenReaderWithPassword(r, password)`.
 - **Zero-copy & direct rendering**: `doc.RenderPageRgba(page, opts)` returns a `*scarf.OwnedBytes` view backed by Rust memory, `doc.RenderPageRgbaInto(page, opts, dst)` rasterizes directly into a caller-allocated slice, and `doc.RenderPagePng(page, opts)` encodes directly to PNG.
 - **Non-blocking cancellable rendering**: `doc.RenderPageRgbaAsync(ctx, page, opts)` and `doc.RenderPagePngAsync(ctx, page, opts)` offload rasterization to a worker thread and honor `context.Context` cancellation/deadlines.
 
-#### Benchmarks
+### Benchmarks
 
 Measured on Linux `amd64` (Ryzen 7 PRO 8840HS, Go 1.27.3 `CGO_ENABLED=0`, release `cdylib` with `lto = "fat"`, reproducible via `just bench`):
 
@@ -64,4 +64,6 @@ Measured on Linux `amd64` (Ryzen 7 PRO 8840HS, Go 1.27.3 `CGO_ENABLED=0`, releas
 
 ### License
 
-[MIT](LICENSE). Made by [Ray](https://github.com/so1ve) & [Ekesti Labs](https://github.com/ekesti) with ♥️
+Copyright © 2026 [Ray](https://github.com/so1ve) ([Ekesti Labs](https://github.com/ekesti))
+
+`pdf` is licensed under the [MIT License](LICENSE).

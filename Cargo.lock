@@ -373,6 +373,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
+name = "minijinja"
+version = "3.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "509eeb2603a84eccabb4d75f6ec8ba23b46bbf441aaeb863d6b83a5887fd51e4"
+
+[[package]]
 name = "miniz_oxide"
 version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -561,18 +567,19 @@ checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 
 [[package]]
 name = "scarf"
-version = "0.1.0"
-source = "git+https://github.com/ekesti/scarf?rev=f65b122#f65b122728a96cf65f48ba39e20d9b439490d8e6"
+version = "0.2.0"
+source = "git+https://github.com/ekesti/scarf?rev=b1df8cf#b1df8cfc3503bdf4bb48ceb4c42ae95551393f01"
 dependencies = [
  "flate2",
+ "minijinja",
  "scarf-macros",
  "scarf-schema",
 ]
 
 [[package]]
 name = "scarf-macros"
-version = "0.1.0"
-source = "git+https://github.com/ekesti/scarf?rev=f65b122#f65b122728a96cf65f48ba39e20d9b439490d8e6"
+version = "0.2.0"
+source = "git+https://github.com/ekesti/scarf?rev=b1df8cf#b1df8cfc3503bdf4bb48ceb4c42ae95551393f01"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -582,8 +589,8 @@ dependencies = [
 
 [[package]]
 name = "scarf-schema"
-version = "0.1.0"
-source = "git+https://github.com/ekesti/scarf?rev=f65b122#f65b122728a96cf65f48ba39e20d9b439490d8e6"
+version = "0.2.0"
+source = "git+https://github.com/ekesti/scarf?rev=b1df8cf#b1df8cfc3503bdf4bb48ceb4c42ae95551393f01"
 dependencies = [
  "proc-macro2",
  "syn 2.0.119",
